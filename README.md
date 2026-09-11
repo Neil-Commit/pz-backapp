@@ -1,7 +1,9 @@
+
 # Project Zomboid Backup Tool
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7969bee9-fab0-4b61-8a03-4bfc05123c49" />
+
 A simple, reliable backup tool for Project Zomboid saves, designed for speed and peace of mind.
-Overview
 
 ## Overview
 
