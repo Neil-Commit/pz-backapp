@@ -1,60 +1,54 @@
+<div align="center">
 
-# Project Zomboid Backup Tool
+<h2>PROJECT ZOMBOID BACKUP TOOL<br><sub>Quick, reliable backups for your saves</sub></h3>
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7969bee9-fab0-4b61-8a03-4bfc05123c49" />
+![Project Zomboid](https://img.shields.io/badge/Project_Zomboid-42.20.4-8B0000?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.14+-0038A8?style=for-the-badge)
+![PySide6](https://img.shields.io/badge/GUI-PySide6-FFB300?style=for-the-badge)
 
-A simple, reliable backup tool for Project Zomboid saves, designed for speed and peace of mind.
+**By NealNeil**
 
-## Overview
-
-This app was built to solve a personal problem: backing up saves while playing on the unstable version of Project Zomboid. It’s intentionally simple and focused, no unnecessary features, just quick and reliable backups.
-
-## Features
-
-* Backup your current save
-* Add notes to each backup (so you know where you left off)
-* Open the backup folder directly from the app
-* Restore any previously saved backup
-
-## Warning
-
-Make sure you are **NOT currently playing** your save when using this program.
-For best results, only run the app when the game is completely closed.
-
-## Status
-
-* Version: Tested and working on **Project Zomboid 42.20.4 (stable)**.
-* Reliability: Actively used in personal daily gameplay for over 9 months.
-
-## Build & Development
-
-### Requirements
-* Python 3.14+ (required for native `zipfile.ZIP_ZSTANDARD` / `compression.zstd`)
-* PySide6 (pinned version verified against your interpreter)
-* PyInstaller >= 6.15.0 (first release with Python 3.14 support), for building the executable
-
-### Compression policy
-* New backups use **Zstandard-in-ZIP** (ZIP method id 93) when the running Python build genuinely
-  supports it (constant present, `compression.zstd` importable, and a real write/read round trip
-  succeeds -- not just a `hasattr` check).
-* If Zstandard isn't available, the app automatically falls back to **DEFLATE, level 1**
-  (`compression_fallback: true` in the backup's JSON sidecar).
-* Older DEFLATE backups made by earlier versions of this app always remain listable and restorable,
-  regardless of which mode is active on the machine doing the restoring.
-
-### Running from source
-```
-pip install -r requirements.txt   # PySide6, etc. (pin exact versions in your environment)
-python app.py
-```
-
-### Automated tests
-Focused correctness tests live in `tests/test_backup.py` (`pytest tests/test_backup.py`). They use
-small temporary fixtures only -- no large generated fixtures are committed to the repo.
-
-## Disclaimer
-
-This is a personal utility tool provided "AS IS". While designed to assist with save management, the developer (NealNeil) is not responsible for any data loss. Always double-check your backups!
+</div>
 
 ---
 
+I built this to back up my saves while playing the unstable version of Project Zomboid. It is intentionally simple, and I've used it in my daily gameplay for over 9 months. Tested and working on **42.20.4 (stable)**.
+
+<img width="1920" height="1080" alt="App screenshot" src="https://github.com/user-attachments/assets/7969bee9-fab0-4b61-8a03-4bfc05123c49" />
+
+## Features
+
+- Back up your current save
+- Add notes to each backup, so you know where you left off
+- Restore any previous backup
+- Open the backup folder from the app
+
+> [!WARNING]
+> **Close the game completely** before using this tool.
+
+## Run from source
+
+Requires **Python 3.14+** and PySide6.
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+To build an executable, use **PyInstaller 6.15.0 or newer**.
+
+To run the tests:
+
+```bash
+pytest tests/test_backup.py
+```
+
+## Compression
+
+- New backups use **Zstandard** inside ZIP when your Python build passes a real write/read check.
+- Otherwise the app falls back to **DEFLATE level 1** and records `compression_fallback: true` in the backup's JSON file.
+- Older DEFLATE backups can always be listed and restored.
+
+## Disclaimer
+
+This is a personal tool provided "AS IS". The developer is not responsible for any data loss, so always double-check your backups.
